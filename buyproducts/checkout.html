@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Checkout - Farmer Bazaar</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .checkout-container {
+      max-width: 600px;
+      margin: 40px auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px #ccc;
+    }
+    .checkout-container h2 {
+      margin-top: 0;
+    }
+    .checkout-item {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .checkout-item img {
+      width: 120px;
+      height: 100px;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+    form input, form textarea {
+      width: 100%;
+      margin: 10px 0;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    form button {
+      background: green;
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="checkout-container">
+    <h2>Order Summary</h2>
+    <div class="checkout-item" id="checkoutItem"></div>
+
+    <h3>Enter Delivery Details</h3>
+    <form id="orderForm">
+      <input type="text" placeholder="Full Name" required />
+      <input type="text" placeholder="Mobile Number" required />
+      <textarea placeholder="Address" required></textarea>
+      <button type="submit">Place Order</button>
+    </form>
+  </div>
+
+  <script>
+    const item = JSON.parse(localStorage.getItem("cartItem"));
+    const checkoutDiv = document.getElementById("checkoutItem");
+
+    if (item) {
+      checkoutDiv.innerHTML = `
+        <img src="${item.image}" alt="${item.name}" />
+        <div>
+          <h3>${item.name}</h3>
+          <p>${item.price}</p>
+          <small>${item.location}</small><br/>
+          <small><i>${item.posted}</i></small>
+        </div>
+      `;
+    }
+
+    document.getElementById("orderForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      alert("✅ Order Placed Successfully!");
+      localStorage.removeItem("cartItem");
+      window.location.href = "index.html";
+    });
+  </script>
+</body>
+</html>

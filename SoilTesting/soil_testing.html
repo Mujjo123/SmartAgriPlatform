@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Soil Testing & Crop Recommendation</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 800px;
+      margin: 50px auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    h1, h2 {
+      text-align: center;
+      color: #2e7d32;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      background-color: #2e7d32;
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background-color: #1b5e20;
+    }
+    .results {
+      margin-top: 20px;
+      background-color: #e8f5e9;
+      padding: 15px;
+      border-radius: 5px;
+    }
+    hr {
+      margin: 40px 0;
+      border: 1px dashed #ccc;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>Soil Testing & Crop Recommendation</h1>
+  <p>Enter your soil & location data to get best crop suggestions.</p>
+
+  <form id="combinedForm">
+    <h2>Step 1: Enter Soil & Location Data</h2>
+
+    <label for="location">Location (City/Town):</label>
+    <input type="text" id="location" name="location" placeholder="e.g., Solapur" required />
+
+    <label for="ph">Soil pH Level:</label>
+    <input type="number" id="ph" step="0.1" required />
+
+    <label for="moisture">Moisture Content (%):</label>
+    <input type="number" id="moisture" step="0.1" required />
+
+    <label for="nitrogen">Nitrogen Level (ppm):</label>
+    <input type="number" id="nitrogen" required />
+
+    <label for="phosphorus">Phosphorus Level (ppm):</label>
+    <input type="number" id="phosphorus" required />
+
+    <label for="potassium">Potassium Level (ppm):</label>
+    <input type="number" id="potassium" required />
+
+    <button type="submit">Get Crop Recommendation</button>
+  </form>
+
+  <div class="results" id="weatherResults" style="display: none;">
+    <h3>Weather & Soil Report</h3>
+    <p id="temp"></p>
+    <p id="humidity"></p>
+    <p id="rain"></p>
+    <p id="result"></p>
+  </div>
+
+  <hr />
+
+  <form id="appointmentForm">
+    <h2>Step 2: Don't Know Soil Data? Book a Soil Test</h2>
+
+    <label for="farmerName">Name:</label>
+    <input type="text" id="farmerName" required />
+
+    <label for="phone">Phone Number:</label>
+    <input type="tel" id="phone" pattern="[0-9]{10}" required />
+
+    <label for="village">Village / Location:</label>
+    <input type="text" id="village" required />
+
+    <label for="appointmentDate">Preferred Date:</label>
+    <input type="date" id="appointmentDate" required />
+
+    <button type="submit">Book Appointment</button>
+  </form>
+
+  <div class="results" id="appointmentSuccess" style="display: none;">
+    <h3>Appointment Confirmed!</h3>
+    <p>Our team will contact you shortly for soil testing at your farm.</p>
+  </div>
+</div>
+
+<script>
+const apiKey = "5522e2dcc7698de6d2c34b50583ca7d5"; // OpenWeatherMap API
+
+document.getElementById("combinedForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const location = document.getElementById("location").value;
+  const ph = parseFloat(document.getElementById("ph").value);
+  const moisture = parseFloat(document.getElementById("moisture").value);
+  const nitrogen = parseInt(document.getElementById("nitrogen").value);
+  const phosphorus = parseInt(document.getElementById("phosphorus").value);
+  const potassium = parseInt(document.getElementById("potassium").value);
+
+  fetch(`https://api.openweathermap.org/data/2.5/weather?q=${location}&appid=${apiKey}&units=metric`)
+    .then(res => {
+      if (!res.ok) throw new Error("Location not found");
+      return res.json();
+    })
+    .then(data => {
+      const temp = data.main.temp;
+      const humidity = data.main.humidity;
+      const rain = data.weather[0].description;
+
+      let crops = "Wheat, Rice";
+      if (ph < 5.5) {
+        crops = "Sweet Potato, Potato";
+      } else if (ph > 8) {
+        crops = "Cotton, Barley";
+      }
+
+      if (humidity > 80 && temp > 30) {
+        crops += ", Sugarcane";
+      } else if (humidity < 50) {
+        crops += ", Millets";
+      }
+
+      if (nitrogen < 100 || phosphorus < 30 || potassium < 50) {
+        crops += " (Use fertilizers to improve fertility)";
+      }
+
+      document.getElementById("temp").innerText = "Temperature: " + temp + "°C";
+      document.getElementById("humidity").innerText = "Humidity: " + humidity + "%";
+      document.getElementById("rain").innerText = "Rainfall: " + rain;
+      document.getElementById("result").innerText = "✅ Recommended Crops: " + crops;
+      document.getElementById("weatherResults").style.display = "block";
+    })
+    .catch(error => {
+      alert("Error: " + error.message);
+      document.getElementById("weatherResults").style.display = "none";
+    });
+});
+
+// Appointment Logic
+document.getElementById("appointmentForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+  document.getElementById("appointmentSuccess").style.display = "block";
+  document.getElementById("appointmentForm").reset();
+});
+</script>
+</body>
+</html>

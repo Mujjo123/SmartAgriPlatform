@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Real-Time Weather & Soil Monitoring</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 800px;
+      margin: 50px auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    h1 {
+      text-align: center;
+      color: #0277bd;
+    }
+    p {
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    form {
+      margin-top: 30px;
+    }
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      background-color: #0277bd;
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background-color: #01579b;
+    }
+    .results {
+      margin-top: 20px;
+      background-color: #e1f5fe;
+      padding: 15px;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Real-Time Weather & Soil Monitoring</h1>
+    <p>Enter your location to monitor real-time weather and soil conditions.</p>
+
+    <form id="weatherForm">
+      <label for="location">Enter Your Location:</label>
+      <input type="text" id="location" name="location" placeholder="e.g., Solapur" required />
+      <button type="submit">Get Real-Time Data</button>
+    </form>
+
+    <div class="results" id="weatherResults" style="display: none;">
+      <h3>Live Monitoring Data:</h3>
+      <p id="temp">Temperature:</p>
+      <p id="humidity">Humidity:</p>
+      <p id="rain">Rainfall:</p>
+      <hr>
+      <h4>Soil Data (Simulated)</h4>
+      <p id="soilMoisture">Soil Moisture:</p>
+      <p id="soilTemp">Soil Temperature:</p>
+      <p id="soilPH">Soil pH Level:</p>
+      <p id="soilN">Nitrogen Level (ppm):</p>
+      <p id="soilP">Phosphorus Level (ppm):</p>
+      <p id="soilK">Potassium Level (ppm):</p>
+    </div>
+  </div>
+
+  <script>
+    const apiKey = "5522e2dcc7698de6d2c34b50583ca7d5"; // Replace with your OpenWeatherMap API key
+
+    document.getElementById('weatherForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const location = document.getElementById('location').value.trim();
+      if (!location) {
+        alert("Please enter a location.");
+        return;
+      }
+
+  fetch(`https://api.openweathermap.org/data/2.5/weather?q=${location}&appid=${apiKey}&units=metric`)
+        .then(res => {
+          if (!res.ok) throw new Error("Location not found");
+          return res.json();
+        })
+        .then(data => {
+          // Weather Data
+          const temp = data.main.temp + "°C";
+          const humidity = data.main.humidity + "%";
+          const weatherDesc = data.weather[0].description;
+
+          // Simulated Soil Data
+          const soilMoisture = Math.floor(Math.random() * 21 + 40) + "%"; // 40–60%
+          const soilTemp = Math.floor(Math.random() * 8 + 22) + "°C";     // 22–30°C
+          const soilPH = (Math.random() * 1.5 + 5.5).toFixed(1);          // 5.5–7.0
+          const nitrogen = Math.floor(Math.random() * 50 + 100);         // 100–150 ppm
+          const phosphorus = Math.floor(Math.random() * 30 + 30);        // 30–60 ppm
+          const potassium = Math.floor(Math.random() * 50 + 80);         // 80–130 ppm
+
+          // Update HTML
+          document.getElementById('temp').innerText = "Temperature: " + temp;
+          document.getElementById('humidity').innerText = "Humidity: " + humidity;
+          document.getElementById('rain').innerText = "Rainfall: " + weatherDesc;
+
+          document.getElementById('soilMoisture').innerText = "Soil Moisture: " + soilMoisture;
+          document.getElementById('soilTemp').innerText = "Soil Temperature: " + soilTemp;
+          document.getElementById('soilPH').innerText = "Soil pH Level: " + soilPH;
+          document.getElementById('soilN').innerText = "Nitrogen Level (ppm): " + nitrogen;
+          document.getElementById('soilP').innerText = "Phosphorus Level (ppm): " + phosphorus;
+          document.getElementById('soilK').innerText = "Potassium Level (ppm): " + potassium;
+
+          document.getElementById('weatherResults').style.display = 'block';
+        })
+        .catch(error => {
+          alert("Error: " + error.message);
+          document.getElementById('weatherResults').style.display = 'none';
+        });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title> Bazaar - Buy & Sell</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">Smart Agriculture Platform Bazaar</div>
+    <input type="text" class="search-bar" placeholder="Search product...">
+    <div class="actions">
+      <button class="btn buy">🛒 BUY</button>
+      <button class="btn sell" onclick="toggleForm()">➕ SELL</button>
+    </div>
+  </header>
+
+  <div class="categories">
+    <a href="#">CROPS</a>
+    <a href="#">VEGETABLE</a>
+    <a href="#">FRUITS</a>
+    <a href="#">NURSERY & PLANTS</a>
+    <a href="#">ORGANIC</a>
+    <a href="#">SPICES</a>
+    <a href="#">DRY FRUITS</a>
+    <a href="#">SEEDS</a>
+  </div>
+
+  <div class="hero">
+    <div class="hero-text">
+      <h1>Farmer Bazaar is One of<br />India’s Largest <span class="highlight">Marketplace.</span></h1>
+      <p>User Can <span class="highlight">BUY, SELL & RENT</span> Agriculture.</p>
+    </div>
+    <div class="hero-image">
+      <img src="https://media.istockphoto.com/id/532518565/photo/fruit-basket-in-crops.jpg?s=1024x1024&w=is&k=20&c=NYjoTpKfcMMfyfZ56039uLymBfmrCdP29_MT-xSS2No=" alt="Fruits Basket"/>
+    </div>
+  </div>
+
+  <div id="sell-section" class="sell-form" style="display: none;">
+    <input type="text" id="productName" placeholder="Product Name" />
+    <input type="number" id="productPrice" placeholder="Price (₹)" />
+    <input type="text" id="productImage" placeholder="Image URL" />
+    <input type="text" id="productLocatin" placeholder="Location" />
+    <select id="productCategory">
+      <option value="">Select Category</option>
+      <option value="CROPS">CROPS</option>
+      <option value="VEGETABLE">VEGETABLE</option>
+      <option value="FRUITS">FRUITS</option>
+      <option value="NURSERY & PLANTS">NURSERY & PLANTS</option>
+      <option value="ORGANIC">ORGANIC</option>
+      <option value="SPICES">SPICES</option>
+      <option value="DRY FRUITS">DRY FRUITS</option>
+      <option value="SEEDS">SEEDS</option>
+    </select>
+    <button onclick="addProduct()">Add Product</button>
+  </div>
+
+  <section class="products">
+    <h2>Product for BUY & SELL</h2>
+    <div id="product-list" class="product-grid"></div>
+  </section>
+
+  <button class="view-all">View All</button>
+
+    <footer class="footer">
+      <div class="footer-grid">Smart Agriculture Platform smart-agriculture-platform</h2></div>
+        <div class="footer-icons">
+          <p><b>Follow us on our socials:</b></p>
+          <div class="socialIcons">
+            <a
+              id="mail"
+              href="mailto:SmartAgriculturePlatform@gmail.com"
+              class="email-link"
+              data-tooltip="SmartAgriculturePlatform@gmail.com"
+              ><i class="fas fa-envelope"></i
+            ></a>
+            <a
+              id="inst"
+              href="https://www.instagram.com/your_username_here"
+              target="_blank"
+              ><i class="fab fa-instagram"></i
+            ></a>
+            <a
+              id="twit"
+              href="https://twitter.com/your_username_here"
+              target="_blank"
+              ><i class="fa-brands fa-x-twitter"></i
+            ></a>
+            <a
+              id="fb"
+              href="https://www.facebook.com/your_page_or_profile_here"
+              target="_blank"
+              ><i class="fab fa-facebook"></i
+            ></a>
+          </div>
+        </div>
+      </div>
+      <div class="quick-links">
+        <h2>Quick Links</h2>
+        <ul>
+          <li>
+            <a href="../index.html"><p>Home</p></a>
+          </li>
+          <li>
+            <a href="../about/about.html"><p>About Us</p></a>
+          </li>
+          <li>
+            <a href="../blog/blogpage.html"><p>Blogs</p></a>
+          </li>
+          <li>
+            <a href="../index.html#Resource Library"><p>Resource Library</p></a>
+          </li>
+          <li>
+            <a href="../index.html#contact"><p>Contact Us</p></a>
+          </li>
+        </ul>
+      </div>
+      <div class="footer-text footer-right">
+        <p style="font-weight: 600; font-size: 15px">
+          Copyright &copy;
+          <script>
+            document.write(new Date().getFullYear());
+          </script>
+          by Smart Agriculture Platform | All Rights Reserved.
+          <span class="legal-page"
+            ><a href="../testimonials/termsandconditions.html"
+              >| Terms and Conditions</a
+            ></span
+          >
+          <span class="legal-page"
+            ><a href="../testimonials/privacypolicy.html"
+              >| Privacy Policy</a
+            ></span
+          >
+        </p>
+      </div>
+      <div class="cursor"></div>
+      <div class="cursor2"></div>
+    </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
