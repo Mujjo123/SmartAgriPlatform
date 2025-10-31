@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resource Library - Smart Agriculture Platform</title>
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+  <link rel="icon" href="icon.png" type="image/x-icon" />
+  <link rel="stylesheet" type="text/css" href="./style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+  <style>
+    .resource-content {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    
+    .resource-content h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+    
+    .resource-content p {
+      font-size: 1.2rem;
+      max-width: 800px;
+      margin: 0 auto;
+      color: #ddd;
+    }
+    
+    .portfolio-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      justify-content: center;
+    }
+    
+    .portfolio-box {
+      width: 350px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+      overflow: hidden;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .portfolio-box:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+    
+    .portfolio-heading {
+      font-size: 1.5rem;
+      margin: 20px 0;
+      color: #053314;
+      font-weight: 600;
+    }
+    
+    .portfolio-box img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+    
+    .portfolio-layer {
+      padding: 15px;
+    }
+    
+    .portfolio-layer p {
+      color: #333;
+      font-size: 1rem;
+      margin-bottom: 15px;
+    }
+    
+    .btn {
+      display: inline-block;
+      padding: 10px 25px;
+      background: #053314;
+      color: white;
+      border-radius: 5px;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    
+    .btn:hover {
+      background: #0e4b16;
+      transform: scale(1.05);
+    }
+    
+    .iframe-container {
+      position: relative;
+      width: 100%;
+      height: 0;
+      padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+    }
+    
+    .iframe-container iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header section -->
+  <header class="header">
+    <img src="icon.png" alt="logo" style="height: 50px; width: 50px; margin-right: 10px" />
+    <a href="index.html" class="logo" style="margin-inline-end: auto">
+      <h3>Smart Agriculture Platform</h3>
+    </a>
+
+    <a>
+      <div class="theme-toggle">
+        <i class="fas fa-sun"></i>
+        <i class="fas fa-moon"></i>
+      </div>
+    </a>
+
+    <i class="bx bx-menu" id="menu-icon"></i>
+    <nav class="navbar">
+      <a href="index.html#home"><i class="fa-solid fa-house"></i> Home</a>
+      <a href="about/about.html"><i class="fa-solid fa-circle-info"></i> About</a>
+      <a href="blog/blogpage.html"><i class="fa-solid fa-blog"></i> Blogs</a>
+      <a href="resource-library.html" class="active"><i class="fa-solid fa-book"></i> Resource Library</a>
+      <a href="index.html#contact" id="nav--contact"><i class="fa-solid fa-phone"></i> Contact</a>
+      <a href="buyproducts/index_improved.html"><i class="fa fa-shopping-cart"></i> BUY & SELL Products</a>
+      <a href="login/login.html">
+        <button id="log-in-btn" class="login-btn">Login</button>
+      </a>
+    </nav>
+  </header>
+
+  <section class="resource" id="Resource Library">
+    <div class="resource-content">
+      <h1>Resource <span>Library</span></h1>
+      <p>Explore our comprehensive collection of agricultural resources, tools, and information to help you grow smarter and more sustainably.</p>
+    </div>
+    
+    <div class="portfolio-row">
+      <!-- Weather Monitoring -->
+      <div class="portfolio-box">
+        <h4 class="portfolio-heading">Real-Time Weather & Soil Monitoring</h4>
+        <img src="images/weather-monitoring.jpg" alt="Weather Monitoring Image" />
+        <div class="portfolio-layer">
+          <p>Get real-time weather updates and soil condition monitoring for your farm.</p>
+          <a href="WeatherMonitoring/weather_monitoring_improved.html" class="btn">View Details</a>
+        </div>
+      </div>
+
+      <!-- Soil Testing -->
+      <div class="portfolio-box">
+        <h4 class="portfolio-heading">Soil Testing & Crop Recommendation</h4>
+        <img src="images/soil-testing.jpg" alt="Soil Testing Image" />
+        <div class="portfolio-layer">
+          <p>Test your soil and get personalized crop recommendations based on soil conditions.</p>
+          <a href="SoilTesting/soil_testing_improved.html" class="btn">View Details</a>
+        </div>
+      </div>
+
+      <!-- Climate Smart Farming -->
+      <div class="portfolio-box">
+        <h4 class="portfolio-heading">Climate Smart Farming</h4>
+        <div class="iframe-container">
+          <iframe src="https://www.youtube.com/embed/g0wkT3mf80U?rel=0" allowfullscreen></iframe>
+        </div>
+        <div class="portfolio-layer">
+          <p>Learn about climate-smart farming techniques and sustainable practices.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>Smart Agriculture Platform</h3>
+        <p>Empowering farmers with technology for sustainable and profitable agriculture.</p>
+      </div>
+      
+      <div class="footer-section">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html#home">Home</a></li>
+          <li><a href="about/about.html">About</a></li>
+          <li><a href="blog/blogpage.html">Blogs</a></li>
+          <li><a href="resource-library.html">Resource Library</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-section">
+        <h4>Contact Us</h4>
+        <p><i class="fas fa-envelope"></i> info@smartagri.com</p>
+        <p><i class="fas fa-phone"></i> +1 234 567 890</p>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p>&copy; 2025 Smart Agriculture Platform. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    let menuIcon = document.querySelector('#menu-icon');
+    let navbar = document.querySelector('.navbar');
+    
+    menuIcon.onclick = () => {
+      menuIcon.classList.toggle('bx-x');
+      navbar.classList.toggle('active');
+    };
+    
+    // Close menu when clicking on a link
+    document.querySelectorAll('.navbar a').forEach(link => {
+      link.addEventListener('click', () => {
+        menuIcon.classList.remove('bx-x');
+        navbar.classList.remove('active');
+      });
+    });
+  </script>
+</body>
+</html>

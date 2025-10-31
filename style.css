@@ -973,20 +973,31 @@ a {
   margin: 0;
 }
 
-.portfolio-layer p {
-  font-size: 1.6rem;
-  margin: 0.3rem 0 1rem;
+/* Override for Resource Library section to fix overlapping and touch issues */
+.resource .portfolio-heading {
+  position: static;
+  top: auto;
+  left: auto;
+  width: 100%;
+  color: #053314;
+  text-shadow: none;
+  margin: 20px 0;
+  padding: 0 15px;
+  box-sizing: border-box;
 }
 
-.portfolio-layer a {
-  position: absolute;
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  width: 5rem;
-  height: 5rem;
-  background: var(--txt-color);
-  border-radius: 50%;
+/* Ensure proper touch interaction for Resource Library items */
+.resource a {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer; /* Make it clear the items are clickable */
+}
+
+.resource a:focus {
+  outline: 2px solid var(--main-color);
+  outline-offset: 2px;
 }
 
 /* Contact Section */
@@ -1986,6 +1997,7 @@ font-size: 36px;
   display: flex;
   align-items: center;
   justify-content: space-between;
+
 }
 
 .quick-links li {

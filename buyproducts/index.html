@@ -5,8 +5,32 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title> Bazaar - Buy & Sell</title>
   <link rel="stylesheet" href="style.css" />
+  <style>
+    .notice {
+      background-color: #fff3cd;
+      border: 1px solid #ffeaa7;
+      border-radius: 5px;
+      padding: 15px;
+      margin: 20px 0;
+      text-align: center;
+    }
+    
+    .notice a {
+      color: #e17055;
+      font-weight: bold;
+      text-decoration: none;
+    }
+    
+    .notice a:hover {
+      text-decoration: underline;
+    }
+  </style>
 </head>
 <body>
+  <div class="notice">
+    <p>We've improved this page with a better design and user experience. <a href="index_improved.html">Click here to view the improved version</a></p>
+  </div>
+  
   <header class="navbar">
     <div class="logo">Smart Agriculture Platform Bazaar</div>
     <input type="text" class="search-bar" placeholder="Search product...">
@@ -41,7 +65,7 @@
     <input type="text" id="productName" placeholder="Product Name" />
     <input type="number" id="productPrice" placeholder="Price (₹)" />
     <input type="text" id="productImage" placeholder="Image URL" />
-    <input type="text" id="productLocatin" placeholder="Location" />
+    <input type="text" id="productLocation" placeholder="Location" />
     <select id="productCategory">
       <option value="">Select Category</option>
       <option value="CROPS">CROPS</option>
@@ -109,7 +133,7 @@
             <a href="../blog/blogpage.html"><p>Blogs</p></a>
           </li>
           <li>
-            <a href="../index.html#Resource Library"><p>Resource Library</p></a>
+            <a href="../resource-library.html"><p>Resource Library</p></a>
           </li>
           <li>
             <a href="../index.html#contact"><p>Contact Us</p></a>

@@ -102,8 +102,66 @@
     color: inherit;
   }
 
-
-
+      /* Resource Library Section Improvements */
+      .resource .portfolio-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 30px;
+        justify-content: center;
+        margin-top: 30px;
+      }
+      
+      .resource .portfolio-box.resource-item {
+        position: relative;
+        width: 350px;
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+        overflow: hidden;
+        text-align: center;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        display: block;
+        color: inherit;
+        text-decoration: none;
+        z-index: 10; /* Ensure proper touch interaction */
+      }
+      
+      .resource .portfolio-box.resource-item:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      }
+      
+      .resource .portfolio-heading.resource-heading {
+        position: static;
+        font-size: 1.5rem;
+        margin: 20px 0;
+        color: #053314;
+        font-weight: 600;
+        padding: 0 15px;
+        text-shadow: none;
+        background: none;
+        width: 100%;
+        top: auto;
+        left: auto;
+        text-align: center;
+      }
+      
+      .resource .portfolio-box img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+      }
+      
+      .resource .portfolio-layer {
+        padding: 15px;
+      }
+      
+      .resource .portfolio-layer iframe {
+        width: 100%;
+        height: 200px;
+        border: none;
+        pointer-events: none; /* Prevent iframe from capturing touch events */
+      }
     </style>
 
   </head>
@@ -145,13 +203,13 @@
         <a href="./blog/blogpage.html" target="_self">
           <i class="fa-solid fa-blog"></i> Blogs</a
         >
-        <a href="#Resource Library"
+        <a href="resource-library.html"
           ><i class="fa-solid fa-book"></i> Resource Library</a
         >
         <a href="#contact" id="nav--contact"
           ><i class="fa-solid fa-phone"></i> Contact</a
         >
-        <a href="./buyproducts/index.html"
+        <a href="./buyproducts/index_improved.html"
           ><i class="fa fa-shopping-cart"></i>BUY & SELL Products</a
         >
         <a href="./login/login.html">
@@ -201,34 +259,36 @@
 
     <section class="resource" id="Resource Library">
       <h2 class="heading">Resource<span> Library</span></h2>
-      <br />
-      <br />
+      <p style="text-align: center; font-size: 1.2rem; margin: 20px auto; max-width: 800px; color: #ddd;">
+        Explore our comprehensive collection of agricultural resources, tools, and information to help you grow smarter and more sustainably.
+      </p>
       <div class="portfolio-row">
 
   <!-- Weather Monitoring -->
-  <a href="WeatherMonitoring/weather_monitoring.html">
-    <div class="portfolio-box">
-      <h4 class="portfolio-heading">Real-Time Weather & Soil Monitoring </h4>
+  <a href="WeatherMonitoring/weather_monitoring_improved.html">
+    <div class="portfolio-box resource-item">
+      <h4 class="portfolio-heading resource-heading">Real-Time Weather & Soil Monitoring</h4>
       <img src="images/weather-monitoring.jpg" alt="Weather Monitoring Image" />
     </div>
   </a>
 
   <!-- Soil Testing -->
-  <a href="SoilTesting/soil_testing.html">
-    <div class="portfolio-box">
-      <h4 class="portfolio-heading">Soil Testing</h4>
+  <a href="SoilTesting/soil_testing_improved.html">
+    <div class="portfolio-box resource-item">
+      <h4 class="portfolio-heading resource-heading">Soil Testing & Crop Recommendation</h4>
       <img src="images/soil-testing.jpg" alt="Soil Testing Image" />
     </div>
   </a>
 
   <!-- Climate Smart Farming -->
-  <div class="portfolio-box">
-    <h4 class="portfolio-heading">Climate Smart Farming</h4>
+  <div class="portfolio-box resource-item">
+    <h4 class="portfolio-heading resource-heading">Climate Smart Farming</h4>
     <img src="images/Things-You-Should-Know-About-Smart-Agriculture.jpeg" alt="PROJECT-IMG" />
     <div class="portfolio-layer">
       <iframe
         src="https://www.youtube.com/embed/g0wkT3mf80U?rel=0"
         allowfullscreen
+        style="pointer-events: none;"
       ></iframe>
     </div>
   </div>
@@ -789,5 +849,103 @@
           "left: " + e.clientX + "px; top: " + e.clientY + "px;";
       });
     </script>
+    
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>Smart Agriculture Platform</h3>
+          <p>Empowering farmers with technology for sustainable and profitable agriculture.</p>
+        </div>
+        
+        <div class="footer-section">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="about/about.html">About</a></li>
+            <li><a href="blog/blogpage.html">Blogs</a></li>
+            <li><a href="resource-library.html">Resource Library</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-section">
+          <h4>Contact Us</h4>
+          <p><i class="fas fa-envelope"></i> info@smartagri.com</p>
+          <p><i class="fas fa-phone"></i> +1 234 567 890</p>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2025 Smart Agriculture Platform. All rights reserved.</p>
+      </div>
+    </footer>
+    
+    <style>
+      .footer {
+        background: rgba(0, 0, 0, 0.2);
+        padding: 40px 0 20px;
+        margin-top: 50px;
+      }
+      
+      .footer-content {
+        display: flex;
+        justify-content: space-around;
+        flex-wrap: wrap;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+      
+      .footer-section {
+        flex: 1;
+        min-width: 250px;
+        margin-bottom: 30px;
+      }
+      
+      .footer-section h3 {
+        color: var(--main-color);
+        margin-bottom: 20px;
+        font-size: 1.5rem;
+      }
+      
+      .footer-section h4 {
+        color: var(--main-color);
+        margin-bottom: 15px;
+        font-size: 1.2rem;
+      }
+      
+      .footer-section p, .footer-section li {
+        color: #ddd;
+        margin-bottom: 10px;
+        line-height: 1.6;
+      }
+      
+      .footer-section ul {
+        list-style: none;
+        padding: 0;
+      }
+      
+      .footer-section ul li {
+        margin-bottom: 8px;
+      }
+      
+      .footer-section ul li a {
+        color: #ddd;
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+      
+      .footer-section ul li a:hover {
+        color: var(--main-color);
+      }
+      
+      .footer-bottom {
+        text-align: center;
+        padding-top: 20px;
+        margin-top: 20px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        color: #aaa;
+      }
+    </style>
   </body>
 </html>

@@ -2,7 +2,7 @@ const express = require('express');
 const mongoose = require('mongoose');
 const bodyParser = require('body-parser');
 const nodemailer = require('nodemailer');
-require('dotenv').config();
+require('dotenv').config({ path: __dirname + '/.env' });
 const cors = require('cors');
 const app = express();
 const port = process.env.PORT || 3000;
@@ -52,7 +52,12 @@ app.post('/contact', (req, res) => {
         from: process.env.EMAIL_USER,
         to: emailaddress,
         subject: 'Thank you for contacting us',
-        text: `Dear ${fullname},\n\nThank you for reaching out. We will respond to your inquiry as soon as possible.\n\nBest regards,\n AgriLearnNetwork`
+        text: `Dear ${fullname},
+
+Thank you for reaching out. We will respond to your inquiry as soon as possible.
+
+Best regards,
+ AgriLearnNetwork`
       };
 
       transporter.sendMail(mailOptions, (error, info) => {

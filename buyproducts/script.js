@@ -90,7 +90,21 @@ function addProduct() {
 
 function toggleForm() {
   const form = document.getElementById("sell-section");
-  form.style.display = form.style.display === "none" ? "flex" : "none";
+  const sellButton = document.querySelector('.btn.sell');
+  
+  if (form.style.display === "none" || form.style.display === "") {
+    form.style.display = "flex";
+    if (sellButton) {
+      sellButton.innerHTML = 'CLOSE FORM';
+      sellButton.style.backgroundColor = '#ff4757';
+    }
+  } else {
+    form.style.display = "none";
+    if (sellButton) {
+      sellButton.innerHTML = '➕ SELL';
+      sellButton.style.backgroundColor = 'orange';
+    }
+  }
 }
 
 window.onload = renderProducts;
