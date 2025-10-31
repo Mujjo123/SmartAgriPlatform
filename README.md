@@ -62,6 +62,10 @@ SmartAgriculturePlatform/
 └── README.md              # Project documentation
 ```
 
+## 🌐 Live Demo
+
+**Frontend**: https://fantastic-horse-1c7866.netlify.app/
+
 ## 🚀 Getting Started
 
 ### Prerequisites
@@ -74,7 +78,7 @@ SmartAgriculturePlatform/
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/yourusername/smart-agriculture-platform.git
+   git clone https://github.com/Mujjo123/SmartAgriPlatform.git
    cd SmartAgriculturePlatform
    ```
 
@@ -115,20 +119,6 @@ SmartAgriculturePlatform/
 
 8. **Access the application:**
    Open your browser and navigate to `http://localhost:8080`
-
-## 🌐 Live Deployment
-
-### Frontend (Netlify)
-- Live URL: https://your-app-name.netlify.app
-- Deployment: Automatic from GitHub repository
-
-### Backend (Render)
-- API Base URL: https://your-render-app.onrender.com
-- Deployment: Automatic from GitHub repository
-
-### Database (MongoDB Atlas)
-- Database: MongoDB Atlas cluster
-- Connection: Secure SSL connection
 
 ## 📊 Core Modules
 
